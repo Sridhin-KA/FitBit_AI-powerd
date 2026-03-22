@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="utf-8">
+    <title>FitBit - Healthy Meals & Nutrition</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="FitBit - Your partner in healthy living with nutritious meals, diet plans, and wellness tips" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2e7d32;
+            --dark-color: #2C3E50;
+            --light-color: #F8F9FA;
+            --star-color: #FFD700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            padding-top: 80px;
+            background: var(--light-color);
+        }
+
+        /* =====================
+           NAVBAR
+        ===================== */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 0.8rem 0;
+            z-index: 9999;
+            position: fixed;
+            width: 100%;
+            top: 0;
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand { text-decoration: none; }
+
+        .navbar-brand h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #4CAF50, #2e7d32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-tagline {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ff8c00, #e65c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            vertical-align: middle;
+        }
+
+        .brand-tagline i {
+            -webkit-text-fill-color: #ff8c00;
+            font-size: 9px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-item { position: relative; }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            display: block;
+            position: relative;
+        }
+
+        .nav-link:hover { color: var(--primary-color); }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after { width: 100%; }
+
+        .nav-link.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            font-size: 1.2rem;
+            color: #333;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 0.5rem 0;
+            text-decoration: none;
+        }
+
+        .cart-icon:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* =====================
+           USER DROPDOWN
+        ===================== */
+        .user-dropdown { position: relative; }
+
+        .user-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f0f0;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            white-space: nowrap;
+        }
+
+        .user-dropdown-toggle:hover { background: #e0e0e0; }
+
+        .user-dropdown-toggle .fa-user-circle {
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .dropdown-arrow {
+            font-size: 11px !important;
+            transition: transform 0.3s ease;
+        }
+
+        .user-dropdown.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.13);
+            list-style: none;
+            padding: 8px;
+            margin: 0;
+            min-width: 210px;
+            z-index: 10000;
+            animation: dropdownFadeIn 0.2s ease;
+        }
+
+        @keyframes dropdownFadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-dropdown.open .user-dropdown-menu { display: block; }
+
+        .user-dropdown-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .user-dropdown-menu li a:hover {
+            background: #f4faf4;
+            color: var(--primary-color);
+        }
+
+        .user-dropdown-menu li a i {
+            width: 16px;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+
+        .dropdown-divider {
+            border-top: 1px solid #eee;
+            margin: 6px 8px;
+        }
+
+        .dropdown-logout { color: #ff4444 !important; }
+        .dropdown-logout i { color: #ff4444 !important; }
+        .dropdown-logout:hover {
+            background: #fff0f0 !important;
+            color: #ff4444 !important;
+        }
+
+        /* Auth Buttons */
+        .btn-signup {
+            background: var(--primary-color);
+            color: white !important;
+            padding: 0.5rem 1.5rem !important;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .btn-signup:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-signup::after { display: none; }
+
+        /* Mobile menu button */
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .menu-toggle:hover { color: var(--primary-color); }
+
+        /* =====================
+           CART SIDEBAR
+        ===================== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 10000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin: 0;
+        }
+
+        .cart-header h3 i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-cart:hover { color: var(--primary-color); }
+
+        .cart-items-container {
+            max-height: calc(100vh - 250px);
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details { flex: 1; }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-quantity-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .cart-item-quantity span {
+            font-weight: 500;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-item {
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            margin-left: 5px;
+        }
+
+        .remove-item:hover { color: #ff4444; }
+
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .cart-total-amount {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .view-cart-btn {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .view-cart-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .checkout-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .checkout-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Overlay */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            display: none;
+        }
+
+        .cart-overlay.active { display: block; }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(to right, #43a047, #66bb6a);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10001;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            max-width: 300px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show { transform: translateX(0); }
+
+        /* =====================
+           HERO SECTION
+        ===================== */
+        .hero-section {
+            position: relative;
+            height: calc(100vh - 80px);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 100%);
+            z-index: 1;
+        }
+
+        .slide .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-content .btn { animation: fadeInUp 1s ease 0.4s both; margin: 0 10px; }
+
+        .slider-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-control:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-control.prev { left: 30px; }
+        .slider-control.next { right: 30px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 15px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot:hover { background: rgba(255,255,255,0.8); }
+        .dot.active { background: var(--primary-color); transform: scale(1.3); }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .scroll-down a { text-decoration: none; }
+
+        .mouse {
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 20px;
+            position: relative;
+            margin: 0 auto 10px;
+        }
+
+        .wheel {
+            width: 4px;
+            height: 10px;
+            background: white;
+            border-radius: 2px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollWheel 2s infinite;
+        }
+
+        @keyframes scrollWheel {
+            0%   { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+
+        .arrow span {
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-bottom: 2px solid white;
+            border-right: 2px solid white;
+            transform: rotate(45deg);
+            margin: -5px auto;
+            animation: scrollArrow 2s infinite;
+        }
+
+        .arrow span:nth-child(2) { animation-delay: -0.2s; }
+        .arrow span:nth-child(3) { animation-delay: -0.4s; }
+
+        @keyframes scrollArrow {
+            0%   { opacity: 0; transform: rotate(45deg) translate(-5px, -5px); }
+            50%  { opacity: 1; }
+            100% { opacity: 0; transform: rotate(45deg) translate(5px, 5px); }
+        }
+
+        /* =====================
+           MEAL PLAN CARDS
+        ===================== */
+        .plan-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .plan-header { padding: 2rem; text-align: center; color: white; }
+
+        .bg-gradient-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .bg-gradient-2 { background: linear-gradient(135deg, #FF6B6B 0%, var(--primary-color) 100%); }
+        .bg-gradient-3 { background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); }
+
+        .plan-header h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+
+        .plan-features { padding: 2rem; }
+
+        .plan-features ul { list-style: none; padding: 0; margin: 0; }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li i { color: var(--primary-color); font-size: 1rem; }
+
+        .plan-footer { padding: 0 2rem 2rem; text-align: center; }
+
+        .btn-plan {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-plan:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-success {
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-outline-success:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .plan-card.popular {
+            transform: scale(1.05);
+            border: 2px solid var(--primary-color);
+            z-index: 2;
+        }
+
+        .plan-card.popular:hover { transform: scale(1.05) translateY(-10px); }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FF6B6B, var(--primary-color));
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            white-space: nowrap;
+        }
+
+        /* =====================
+           PRODUCTS SECTION
+        ===================== */
+        .products-section { padding: 60px 0; background: white; }
+
+        .section-title { text-align: center; margin-bottom: 50px; }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.15);
+        }
+
+        .product-image { height: 200px; overflow: hidden; position: relative; }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img { transform: scale(1.1); }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .product-info { padding: 20px; }
+        .product-info h3 { margin: 0 0 10px; color: #333; font-size: 1.2rem; }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .nutrition-info { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
+
+        .nutrition-item { text-align: center; flex: 1; }
+
+        .nutrition-value { font-weight: 700; color: var(--primary-color); font-size: 1.1rem; }
+
+        .nutrition-label { font-size: 0.8rem; color: #999; }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .price { font-size: 1.3rem; font-weight: 700; color: var(--primary-color); }
+
+        .add-to-cart {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .add-to-cart:hover { background: var(--secondary-color); transform: translateY(-2px); }
+        .add-to-cart:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+        .login-prompt {
+            text-align: center;
+            padding: 30px;
+            background: #fff3cd;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .login-prompt a { color: var(--primary-color); font-weight: 600; text-decoration: none; }
+        .login-prompt a:hover { text-decoration: underline; }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active { background: var(--primary-color); color: white; }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .no-results { text-align: center; padding: 50px; color: #999; }
+        .no-results i { font-size: 4rem; margin-bottom: 20px; color: #ddd; }
+
+        /* =====================
+           FOOTER
+        ===================== */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer h5 { color: white; margin-bottom: 20px; }
+        .footer a { color: #ccc; text-decoration: none; transition: color 0.3s ease; }
+        .footer a:hover { color: var(--primary-color); }
+
+        /* =====================
+           ANIMATIONS
+        ===================== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse-animation { animation: pulse 2s infinite; }
+
+        /* =====================
+           MOBILE RESPONSIVE
+        ===================== */
+        @media (max-width: 992px) {
+            .menu-toggle { display: block; }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 1rem 0;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                flex-direction: column;
+                gap: 0;
+                align-items: stretch;
+                max-height: 80vh;
+                overflow-y: auto;
+                z-index: 9998;
+            }
+
+            .nav-menu.active { display: flex; }
+
+            .nav-item { width: 100%; text-align: center; }
+
+            .nav-link {
+                padding: 1rem 20px;
+                text-align: center;
+            }
+
+            .nav-link::after { display: none; }
+            .nav-link:hover { background: #f8f9fa; }
+
+            .cart-icon { text-align: center; padding: 1rem 20px; }
+
+            .cart-count {
+                position: static;
+                display: inline-block;
+                margin-left: 5px;
+                width: auto;
+                height: auto;
+                padding: 2px 8px;
+                border-radius: 20px;
+            }
+
+            /* Mobile dropdown */
+            .user-dropdown { width: 100%; }
+
+            .user-dropdown-toggle {
+                width: calc(100% - 40px);
+                margin: 10px 20px;
+                justify-content: center;
+            }
+
+            .user-dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border-radius: 0;
+                border-top: 1px solid #eee;
+                padding: 0;
+                animation: none;
+                width: 100%;
+            }
+
+            .user-dropdown-menu li a {
+                padding: 12px 30px;
+                border-radius: 0;
+            }
+
+            .cart-sidebar { width: 100%; right: -100%; }
+
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content p { font-size: 1rem; }
+
+            .slider-control { width: 40px; height: 40px; font-size: 16px; }
+            .slider-control.prev { left: 15px; }
+            .slider-control.next { right: 15px; }
+            .slider-dots { bottom: 80px; }
+
+            .hero-content .btn { padding: 10px 20px; font-size: 14px; margin: 5px; }
+
+            .plan-card.popular { transform: scale(1); }
+            .plan-card.popular:hover { transform: translateY(-10px); }
+            .popular-badge { font-size: 12px; padding: 5px 15px; }
+
+            .products-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 1.8rem; }
+            .slider-control { display: none; }
+            .hero-content .btn { width: 100%; margin: 5px 0; }
+            .navbar-brand h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+    {% if messages %}
+    <script>
+        {% for message in messages %}
+            alert("{{ message }}");
+        {% endfor %}
+    </script>
+    {% endif %}
+
+    <!-- Navbar Start -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <h1>FitBit <span class="brand-tagline"><i class="fas fa-location-arrow"></i> Only in Kerala</span></h1>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="{% url 'opensearch' %}" class="nav-link">AI Search</a></li>
+                <li class="nav-item"><a href="#products" class="nav-link">Products</a></li>
+                <li class="nav-item"><a href="#plans" class="nav-link">Meal Plans</a></li>
+                <li><a href="{% url 'order_history' %}" class="nav-link">My Orders</a></li>
+
+                {% if user %}
+                    <!-- Cart Icon -->
+                    <li class="nav-item">
+                        <a href="#" class="cart-icon" id="cartToggle">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+
+                    <!-- User Dropdown -->
+                    <li class="nav-item user-dropdown">
+                        <button class="user-dropdown-toggle" id="userDropdownToggle">
+                            <i class="fas fa-user-circle"></i>
+                            <span>{{ user.name|truncatechars:12 }}</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </button>
+                        <ul class="user-dropdown-menu" id="userDropdownMenu">
+                            <li><a href="{% url 'user_profile' %}"><i class="fas fa-user"></i> Profile</a></li>
+                          
+                            <li><a href="{% url 'user_feedback' %}"><i class="fas fa-comment-dots"></i> My Feedback</a></li>
+                            <li><a href="{% url 'give_feedback' %}"><i class="fas fa-pen"></i> Give Feedback</a></li>
+                            <li class="dropdown-divider"></li>
+                            <li><a href="{% url 'logout' %}" class="dropdown-logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+
+                {% else %}
+                    <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                    <li class="nav-item"><a href="{% url 'register' %}" class="nav-link btn-signup">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cartItems" class="cart-items-container">
+            <div class="text-center py-5">
+                <div class="spinner"></div>
+                <p class="mt-3">Loading cart...</p>
+            </div>
+        </div>
+        <div class="cart-total" id="cartTotalSection" style="display: none;">
+            <div class="cart-total-row">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">₹0.00</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Platform Fee:</span>
+                <span>₹50.00</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <span class="cart-total-amount" id="cartTotal">₹50.00</span>
+            </div>
+            <a href="/cart/" class="view-cart-btn"><i class="fas fa-eye"></i> View Full Cart</a>
+            <a href="/checkout/" class="checkout-btn"><i class="fas fa-lock"></i> Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('{% static 'img/h1.jpeg' %}')">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="hero-content" data-aos="fade-up">
+                        <span class="badge bg-success mb-3">Welcome to FitBit</span>
+                        <h1 class="display-3 fw-bold" style="color: white;">Fresh & Healthy<br>Meals Delivered Daily</h1>
+                        <p class="lead">Discover delicious, nutritious meals crafted by experts to support your fitness journey</p>
+                        <div class="btn-group">
+                            <a href="#products" class="btn btn-success btn-lg px-5 py-3 rounded-pill pulse-animation">
+                                <i class="fas fa-leaf me-2"></i> Shop Now
+                            </a>
+                            <a href="#plans" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
+                                <i class="fas fa-play-circle me-2"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('{% static 'img/h2.jpeg' %}')">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="hero-content" data-aos="fade-up">
+                        <span class="badge bg-success mb-3">Premium Quality</span>
+                        <h1 class="display-3 fw-bold" style="color: white;">Organic & Natural<br>Ingredients Only</h1>
+                        <p class="lead">100% organic ingredients sourced from local farms for maximum freshness</p>
+                        <div class="btn-group">
+                            <a href="#products" class="btn btn-success btn-lg px-5 py-3 rounded-pill pulse-animation">
+                                <i class="fas fa-leaf me-2"></i> Shop Now
+                            </a>
+                            <a href="#about" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
+                                <i class="fas fa-info-circle me-2"></i> About Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('{% static 'img/h3.jpeg' %}')">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="hero-content" data-aos="fade-up">
+                        <span class="badge bg-success mb-3">Fitness Focused</span>
+                        <h1 class="display-3 fw-bold" style="color: white;">Meals Designed For<br>Your Fitness Goals</h1>
+                        <p class="lead">Whether you want to lose weight, gain muscle, or maintain - we have the perfect plan</p>
+                        <div class="btn-group">
+                            <a href="#plans" class="btn btn-success btn-lg px-5 py-3 rounded-pill pulse-animation">
+                                <i class="fas fa-calendar-alt me-2"></i> View Plans
+                            </a>
+                            <a href="#contact" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
+                                <i class="fas fa-headset me-2"></i> Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="slider-control prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-control next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+
+        <div class="scroll-down">
+            <a href="#products">
+                <div class="mouse"><div class="wheel"></div></div>
+                <div class="arrow">
+                    <span></span><span></span><span></span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Meal Plans Section -->
+    <section id="plans" class="container py-5">
+        <div class="section-title text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-success mb-3">Choose Your Plan</span>
+            <h2 class="display-5 fw-bold">Select Your Meal Plan</h2>
+            <p class="text-muted">Pick the plan that works best for your schedule</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="plan-card h-100">
+                    <div class="plan-header bg-gradient-1">
+                        <i class="fas fa-sun fa-3x mb-3 text-white"></i>
+                        <h3 class="text-white">Single Day</h3>
+                        <p class="text-white-50 mb-0">One time meal</p>
+                    </div>
+                    <div class="plan-features p-4">
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Freshly prepared meals</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Balanced nutrition</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Free delivery</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> No commitment</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Perfect for trial</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer p-4 pt-0">
+                    <a href="{% url 'opensearch' %}">
+                        <button class="btn-outline-success">
+                            <i class="fas fa-calendar-alt me-2"></i> Choose Monthly Plan
+                        </button>
+                    </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="plan-card h-100 position-relative popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-header bg-gradient-2">
+                        <i class="fas fa-calendar-week fa-3x mb-3 text-white"></i>
+                        <h3 class="text-white">Weekly Plan</h3>
+                        <p class="text-white-50 mb-0">7 days subscription</p>
+                    </div>
+                    <div class="plan-features p-4">
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Freshly prepared meals</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Balanced nutrition</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Free delivery</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Personalized meal planning</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Weekly menu variety</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer p-4 pt-0">
+                        <a href="{% url 'opensearch' %}">
+                            <button class="btn-outline-success">
+                                <i class="fas fa-calendar-alt me-2"></i> Choose Weekly Plan
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="plan-card h-100">
+                    <div class="plan-header bg-gradient-3">
+                        <i class="fas fa-calendar-alt fa-3x mb-3 text-white"></i>
+                        <h3 class="text-white">Monthly Plan</h3>
+                        <p class="text-white-50 mb-0">30 days subscription</p>
+                    </div>
+                    <div class="plan-features p-4">
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Freshly prepared meals</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Balanced nutrition</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Free delivery</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Personalized meal planning</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Weekly menu variety</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Priority support</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer p-4 pt-0">
+                        <a href="{% url 'opensearch' %}">
+                            <button class="btn-outline-success">
+                                <i class="fas fa-calendar-alt me-2"></i> Choose Monthly Plan
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Products</h2>
+                <p>Fresh, organic, and nutritious options for your healthy lifestyle</p>
+            </div>
+
+            <div class="category-filters">
+                <button class="category-btn active" onclick="filterProducts('all')">All</button>
+                {% for category in categories %}
+                <button class="category-btn" onclick="filterProducts('{{ category|lower }}')">{{ category }}</button>
+                {% endfor %}
+            </div>
+
+            {% if not user %}
+            <div class="login-prompt">
+                <i class="fas fa-info-circle"></i> Please <a href="/login">login</a> to add items to cart
+            </div>
+            {% endif %}
+
+            <div class="products-grid" id="productsGrid">
+                {% if products %}
+                    {% for product in products %}
+                    <div class="product-card" data-category="{{ product.category|lower }}" data-product-id="{{ product.id }}">
+                        <div class="product-image">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.product_name }}" loading="lazy">
+                            {% else %}
+                            <img src="https://via.placeholder.com/300x200?text=No+Image" alt="No image">
+                            {% endif %}
+                            <div class="product-badge">{{ product.category }}</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>{{ product.product_name }}</h3>
+                            <p>{{ product.description|truncatechars:80 }}</p>
+                            <div class="nutrition-info">
+                                <div class="nutrition-item">
+                                    <div class="nutrition-value">{{ product.calories }}</div>
+                                    <div class="nutrition-label">kcal</div>
+                                </div>
+                                <div class="nutrition-item">
+                                    <div class="nutrition-value">{{ product.protein }}g</div>
+                                    <div class="nutrition-label">Protein</div>
+                                </div>
+                                <div class="nutrition-item">
+                                    <div class="nutrition-value">{{ product.carbs }}g</div>
+                                    <div class="nutrition-label">Carbs</div>
+                                </div>
+                                <div class="nutrition-item">
+                                    <div class="nutrition-value">{{ product.fat }}g</div>
+                                    <div class="nutrition-label">Fat</div>
+                                </div>
+                            </div>
+                            <div class="price-section">
+                                <span class="price">₹{{ product.price }}</span>
+                                {% if user %}
+                                <button class="add-to-cart" onclick="addToCart({{ product.id }})" {% if product.stock_quantity <= 0 %}disabled{% endif %}>
+                                    <i class="fas fa-shopping-cart"></i>
+                                    {% if product.stock_quantity > 0 %}Add to Cart{% else %}Out of Stock{% endif %}
+                                </button>
+                                {% else %}
+                                <a href="/login" class="add-to-cart" style="text-decoration: none;">
+                                    <i class="fas fa-sign-in-alt"></i> Login to Buy
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="no-results">
+                    <i class="fas fa-search"></i>
+                    <h3>No products found</h3>
+                    <p>Check back later for new items</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-success mb-3">Customer Reviews</span>
+                <h2 class="display-5 fw-bold">What Our Customers Say</h2>
+                <p class="text-muted">Real feedback from people who've tried our meals</p>
+            </div>
+            <div class="row g-4" id="feedbackGrid">
+                {% if feedbacks %}
+                    {% for feedback in feedbacks|slice:":6" %}
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
+                        <div class="feedback-card" style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 100%;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                <div style="width: 50px; height: 50px; border-radius: 50%; overflow: hidden;">
+                                    <img src="https://www.gravatar.com/avatar/{{ feedback.user.email|lower|slugify }}?d=mp&s=50"
+                                         alt="{{ feedback.user.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div>
+                                    <h5 style="margin: 0; color: #333;">{{ feedback.user.name }}</h5>
+                                    <p style="margin: 0; font-size: 12px; color: #999;">{{ feedback.submitted_at|date:"d M Y" }}</p>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= feedback.rating %}
+                                        <i class="fas fa-star" style="color: #FFD700;"></i>
+                                    {% else %}
+                                        <i class="far fa-star" style="color: #FFD700;"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <p style="color: #666; line-height: 1.6; margin-bottom: 15px;">"{{ feedback.message }}"</p>
+                            {% if feedback.product %}
+                            <div style="font-size: 13px; color: var(--primary-color);">
+                                <i class="fas fa-tag"></i> {{ feedback.product.product_name }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-star fa-4x text-muted mb-3"></i>
+                        <h4>No feedback yet</h4>
+                        <p class="text-muted">Be the first to share your experience!</p>
+                    </div>
+                {% endif %}
+            </div>
+            {% if user %}
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="{% url 'give_feedback' %}" class="btn btn-success btn-lg px-5 rounded-pill">
+                    <i class="fas fa-pen"></i> Write a Review
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">About FitBit</h2>
+                    <p class="lead">We are committed to providing fresh, organic, and nutritious food to help you achieve your health goals.</p>
+                    <p>Our products are sourced from certified organic farms and delivered fresh to your doorstep. We believe that healthy eating should be delicious and accessible to everyone.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-leaf text-success fa-2x me-3"></i>
+                                <div>
+                                    <h6 class="mb-0">100% Organic</h6>
+                                    <small class="text-muted">Certified products</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-truck text-success fa-2x me-3"></i>
+                                <div>
+                                    <h6 class="mb-0">Free Delivery</h6>
+                                    <small class="text-muted">On orders over ₹500</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="{% static 'img/about.jpg' %}" alt="About FitBit" class="img-fluid rounded-3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Have questions? We're here to help</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-map-marker-alt text-success fa-3x mb-3"></i>
+                        <h5>Visit Us</h5>
+                        <p class="text-muted">123 Healthy Street,<br>New York, NY 10001</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-phone text-success fa-3x mb-3"></i>
+                        <h5>Call Us</h5>
+                        <p class="text-muted">+1 (555) 123-4567<br>Mon-Fri, 9am-6pm</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-envelope text-success fa-3x mb-3"></i>
+                        <h5>Email Us</h5>
+                        <p class="text-muted">support@fitbit.com<br>info@fitbit.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>FitBit</h5>
+                    <p>Your partner in healthy living. Fresh, organic, and nutritious food delivered to your doorstep.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#plans">Meal Plans</a></li>
+                        <li><a href="#feedback">Reviews</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="filterProducts('vegetable')">Vegetables</a></li>
+                        <li><a href="#" onclick="filterProducts('fruit')">Fruits</a></li>
+                        <li><a href="#" onclick="filterProducts('protein')">Proteins</a></li>
+                        <li><a href="#" onclick="filterProducts('dairy')">Dairy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-pinterest fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 FitBit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Slideshow functionality
+        let slideIndex = 1;
+        let slideInterval;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(n) {
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            slides[slideIndex - 1].classList.add('active');
+            dots[slideIndex - 1].classList.add('active');
+        }
+
+        function changeSlide(n) {
+            clearInterval(slideInterval);
+            slideIndex += n;
+            showSlide(slideIndex);
+            startSlideshow();
+        }
+
+        function currentSlide(n) {
+            clearInterval(slideInterval);
+            slideIndex = n;
+            showSlide(slideIndex);
+            startSlideshow();
+        }
+
+        function startSlideshow() {
+            slideInterval = setInterval(() => { slideIndex++; showSlide(slideIndex); }, 5000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            showSlide(slideIndex);
+            startSlideshow();
+        });
+
+        const heroSection = document.querySelector('.hero-section');
+        if (heroSection) {
+            heroSection.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            heroSection.addEventListener('mouseleave', () => startSlideshow());
+        }
+
+        // Cart functionality
+        let cartSidebarOpen = false;
+
+        function addToCart(productId) {
+            fetch('/add-to-cart/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: `product_id=${productId}&quantity=1`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification(data.message);
+                    document.getElementById('cartCount').textContent = data.cart_count;
+                    if (cartSidebarOpen) loadCartItems();
+                } else {
+                    showNotification('Error adding to cart');
+                }
+            })
+            .catch(() => showNotification('Error adding to cart'));
+        }
+
+        function updateCartItem(cartId, action) {
+            fetch('/update-cart/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: `cart_id=${cartId}&action=${action}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification(data.message);
+                    document.getElementById('cartCount').textContent = data.cart_count;
+                    loadCartItems();
+                }
+            })
+            .catch(() => showNotification('Error updating cart'));
+        }
+
+        function removeFromCart(cartId) {
+            if (confirm('Remove this item from cart?')) updateCartItem(cartId, 'remove');
+        }
+
+        function loadCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalSection = document.getElementById('cartTotalSection');
+            fetch('/cart-data/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        html += `
+                            <div class="cart-item">
+                                <div class="cart-item-image"><img src="${item.image}" alt="${item.name}"></div>
+                                <div class="cart-item-details">
+                                    <div class="cart-item-title">${item.name}</div>
+                                    <div class="cart-item-price">₹${item.price}</div>
+                                    <div class="cart-item-quantity">
+                                        <button class="cart-quantity-btn" onclick="updateCartItem(${item.id}, 'decrease')">-</button>
+                                        <span>${item.quantity}</span>
+                                        <button class="cart-quantity-btn" onclick="updateCartItem(${item.id}, 'increase')">+</button>
+                                        <span class="remove-item" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></span>
+                                    </div>
+                                </div>
+                            </div>`;
+                    });
+                    cartItemsContainer.innerHTML = html;
+                    document.getElementById('cartSubtotal').textContent = `₹${data.subtotal}`;
+                    document.getElementById('cartTotal').textContent = `₹${data.total}`;
+                    cartTotalSection.style.display = 'block';
+                } else {
+                    cartItemsContainer.innerHTML = '<p class="text-center text-muted py-5">Your cart is empty</p>';
+                    cartTotalSection.style.display = 'none';
+                }
+            })
+            .catch(() => {
+                cartItemsContainer.innerHTML = '<p class="text-center text-muted py-5">Error loading cart</p>';
+            });
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<i class="fas fa-check-circle"></i><span>${message}</span>`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.classList.add('show'), 10);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            products.forEach(product => {
+                product.style.display = (category === 'all' || product.dataset.category === category) ? 'block' : 'none';
+            });
+        }
+
+        function selectPlan(planType) {
+            const planNames = { 'single': 'Single Day', 'weekly': 'Weekly', 'monthly': 'Monthly' };
+            showNotification(`${planNames[planType]} plan selected! Please login to continue.`);
+            setTimeout(() => { window.location.href = '{% url "login" %}'; }, 1500);
+        }
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = menuToggle?.querySelector('i');
+                if (icon) { icon.classList.add('fa-bars'); icon.classList.remove('fa-times'); }
+            });
+        });
+
+        // Cart sidebar
+        const cartToggle = document.getElementById('cartToggle');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCart = document.getElementById('closeCart');
+
+        if (cartToggle && cartSidebar && cartOverlay && closeCart) {
+            cartToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                cartSidebar.classList.add('open');
+                cartOverlay.classList.add('active');
+                cartSidebarOpen = true;
+                loadCartItems();
+            });
+
+            function closeCartSidebar() {
+                cartSidebar.classList.remove('open');
+                cartOverlay.classList.remove('active');
+                cartSidebarOpen = false;
+            }
+
+            closeCart.addEventListener('click', closeCartSidebar);
+            cartOverlay.addEventListener('click', closeCartSidebar);
+        }
+
+        // User dropdown toggle
+        const userDropdownToggle = document.getElementById('userDropdownToggle');
+        const userDropdown = userDropdownToggle?.closest('.user-dropdown');
+
+        if (userDropdownToggle && userDropdown) {
+            userDropdownToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userDropdown.classList.toggle('open');
+            });
+
+            document.addEventListener('click', () => {
+                userDropdown.classList.remove('open');
+            });
+
+            userDropdown.querySelector('.user-dropdown-menu')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.style.boxShadow = window.scrollY > 50
+                ? '0 2px 20px rgba(0,0,0,0.15)'
+                : '0 2px 20px rgba(0,0,0,0.1)';
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + section.clientHeight) {
+                    current = section.getAttribute('id') || '';
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
